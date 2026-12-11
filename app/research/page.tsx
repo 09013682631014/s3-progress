@@ -1,0 +1,2 @@
+import { profile } from "@/lib/site-data";
+export default function ResearchPage() { return <main className="public-page"><div className="container content-page"><span className="section-kicker">RESEARCH PROFILE</span><h1>Doctoral Research</h1><h2>English title</h2><p>{profile.researchTitleEn}</p><h2>Indonesian title</h2><p>{profile.researchTitle}</p><div className="content-warning"><strong>Research evidence notice</strong><p>No fabricated datasets, model performance, findings, or publications are displayed.</p></div></div></main>; }
