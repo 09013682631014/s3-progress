@@ -78,5 +78,10 @@ function ContentCard({ title, href, items, empty }: { title: string; href: strin
 }
 
 function SDG({ number, title }: { number: string; title: string }) {
-  return <article><strong>{number}</strong><span>{title}</span></article>;
+  return (
+    <article>
+      <img src={`/sdg/sdg-${number}.svg`} alt={`United Nations Sustainable Development Goal ${number}: ${title}`} />
+      <span>{title}</span>
+    </article>
+  );
 }

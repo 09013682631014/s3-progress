@@ -55,6 +55,27 @@ npm test
 
 The included demo login validates environment credentials and sets an HttpOnly, SameSite session cookie. Before production use, replace it with Auth.js or another production authentication provider, hash passwords, add password recovery, MFA, OAuth, CSRF/rate-limit controls, and persistent RBAC sessions.
 
+## Demo account roles
+
+The MVP includes three account levels:
+
+- **Super User**: full access to dashboard and system administration.
+- **Admin**: content and research management access.
+- **Registered User**: account area and authorized application access.
+
+Configure these values with environment variables:
+
+```text
+SUPER_ADMIN_EMAIL=09013682631014@student.unsri.ac.id
+SUPER_ADMIN_PASSWORD=<long-random-password>
+ADMIN_EMAIL=admin@unsri.ac.id
+ADMIN_PASSWORD=<long-random-password>
+USER_EMAIL=user@unsri.ac.id
+USER_PASSWORD=<long-random-password>
+```
+
+Account registration is available from `/login`, creates only Registered User accounts, uses an arithmetic captcha, expires challenges after 10 minutes, and applies a 3-attempt-per-IP registration limit. The captcha is suitable for a demo but must be replaced with Turnstile, reCAPTCHA, or an equivalent managed anti-bot service before public production deployment.
+
 ## Research data status
 
 The repository includes architecture and placeholders for:
