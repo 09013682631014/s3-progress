@@ -5,5 +5,6 @@ import { DashboardShell } from "@/components/dashboard-shell";
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();
   if (!session) redirect("/login");
+  if (session.role === "REGISTERED_USER") redirect("/account");
   return <DashboardShell email={session.email}>{children}</DashboardShell>;
 }

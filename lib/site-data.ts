@@ -6,7 +6,7 @@ export const profile = {
   programme: "Doctoral Programme in Computer Science",
   status: "Doctoral Student",
   country: "Indonesia",
-  email: "arief@example.ac.id",
+  email: "09013682631014@student.unsri.ac.id",
   researchTitle:
     "Pengembangan Dataset Terintegrasi dan Model Predictive Analytics Berbasis Machine Learning dan Explainable AI untuk Forecasting Kesesuaian Career Development Lulusan Pendidikan Tinggi.",
   researchTitleEn:
