@@ -1,0 +1,4 @@
+import { milestones } from "@/lib/site-data";
+export default function MilestoneManagement() {
+  return <main><div className="dashboard-page-heading"><div><span className="section-kicker">ACADEMIC TIMELINE</span><h1>Doctoral journey</h1></div><button className="button primary">＋ Add milestone</button></div><section className="dashboard-panel"><div className="panel-heading"><h2>Milestones</h2><span>{milestones.length} suggested placeholders</span></div><div className="cms-table"><div className="cms-row cms-header"><span>Title</span><span>Status</span><span>Progress</span></div>{milestones.map((item) => <div className="cms-row" key={item.title}><strong>{item.title}</strong><span>{item.status.replaceAll("_", " ")}</span><span>{item.progress}%</span></div>)}</div></section><p className="form-note">Milestone statuses are not completed automatically.</p></main>;
+}

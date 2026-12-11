@@ -1,0 +1,3 @@
+import { milestones } from "@/lib/site-data";
+import { PageHeading } from "@/components/page-heading";
+export default function DoctoralJourneyPage() { return <main className="public-page"><div className="container"><PageHeading kicker="ACADEMIC JOURNEY" title="Doctoral Journey" description="Timeline akademik yang dapat dikonfirmasi dan diperbarui oleh administrator." /><div className="journey-list">{milestones.map((item, index) => <article key={item.title}><span>{String(index + 1).padStart(2, "0")}</span><div><small>{item.category}</small><h2>{item.title}</h2><p>{item.status.replaceAll("_", " ")}</p></div></article>)}</div></div></main>; }

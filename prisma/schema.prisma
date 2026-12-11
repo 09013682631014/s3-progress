@@ -1,0 +1,300 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleName {
+  SUPER_ADMIN
+  ADMIN
+  RESEARCHER
+  EDITOR
+  RESEARCH_COLLABORATOR
+  REGISTERED_USER
+}
+
+enum PublicationStatus {
+  DRAFT
+  PENDING_REVIEW
+  REVISION
+  APPROVED
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum MilestoneStatus {
+  PLANNED
+  IN_PROGRESS
+  UNDER_REVIEW
+  REVISION
+  COMPLETED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  active       Boolean  @default(true)
+  roles        UserRole[]
+  activityLogs ActivityLog[]
+  auditLogs    AuditLog[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  deletedAt    DateTime?
+}
+
+model Role {
+  id          String @id @default(cuid())
+  name        RoleName @unique
+  users       UserRole[]
+  permissions RolePermission[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Permission {
+  id        String @id @default(cuid())
+  key       String @unique
+  roles     RolePermission[]
+}
+
+model UserRole {
+  userId String
+  roleId String
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  @@id([userId, roleId])
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  @@id([roleId, permissionId])
+}
+
+model AcademicProfile {
+  id              String @id @default(cuid())
+  fullName        String
+  position        String
+  workplace       String
+  institution     String
+  programme       String
+  status          String
+  country         String
+  biography       String @db.Text
+  researchTitle   String @db.Text
+  researchTitleEn String @db.Text
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model SocialLink {
+  id       String @id @default(cuid())
+  platform String
+  url      String
+  verified Boolean @default(false)
+  profile  String?
+}
+
+model EducationHistory {
+  id String @id @default(cuid())
+  institution String
+  degree String
+  field String?
+  startYear Int?
+  endYear Int?
+  description String? @db.Text
+  createdAt DateTime @default(now())
+  deletedAt DateTime?
+}
+
+model ProfessionalExperience {
+  id String @id @default(cuid())
+  organisation String
+  position String
+  startYear Int?
+  endYear Int?
+  description String? @db.Text
+  createdAt DateTime @default(now())
+  deletedAt DateTime?
+}
+
+model AcademicMilestone {
+  id          String @id @default(cuid())
+  title       String
+  description String? @db.Text
+  category    String
+  status      MilestoneStatus @default(PLANNED)
+  startDate   DateTime?
+  endDate     DateTime?
+  sortOrder   Int @default(0)
+  progress    Int @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+  @@index([status, sortOrder])
+}
+
+model Category {
+  id   String @id @default(cuid())
+  name String
+  slug String @unique
+  type String
+  news News[]
+  articles Article[]
+  announcements Announcement[]
+}
+
+model Tag {
+  id String @id @default(cuid())
+  name String
+  slug String @unique
+  news NewsTag[]
+  articles ArticleTag[]
+}
+
+model News {
+  id              String @id @default(cuid())
+  title           String
+  slug            String @unique
+  excerpt         String @db.Text
+  content         String @db.Text
+  status          PublicationStatus @default(DRAFT)
+  categoryId      String?
+  category        Category? @relation(fields: [categoryId], references: [id])
+  featuredImage   String?
+  location        String?
+  publicationDate DateTime?
+  seoTitle        String?
+  metaDescription String?
+  viewCount       Int @default(0)
+  tags            NewsTag[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  deletedAt       DateTime?
+  @@index([status, publicationDate])
+}
+
+model NewsTag {
+  newsId String
+  tagId  String
+  news   News @relation(fields: [newsId], references: [id], onDelete: Cascade)
+  tag    Tag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  @@id([newsId, tagId])
+}
+
+model Article {
+  id              String @id @default(cuid())
+  title           String
+  slug            String @unique
+  abstract        String @db.Text
+  fullText        String @db.Text
+  status          PublicationStatus @default(DRAFT)
+  categoryId      String?
+  category        Category? @relation(fields: [categoryId], references: [id])
+  publicationYear Int?
+  journalName     String?
+  doi             String?
+  openAccess      Boolean @default(false)
+  pdfUrl          String?
+  externalUrl     String?
+  viewCount       Int @default(0)
+  downloadCount   Int @default(0)
+  tags            ArticleTag[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  deletedAt       DateTime?
+  @@index([status, publicationYear])
+}
+
+model ArticleTag {
+  articleId String
+  tagId     String
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  tag       Tag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  @@id([articleId, tagId])
+}
+
+model Announcement {
+  id             String @id @default(cuid())
+  title          String
+  slug           String @unique
+  description    String @db.Text
+  content        String @db.Text
+  status         PublicationStatus @default(DRAFT)
+  categoryId     String?
+  category       Category? @relation(fields: [categoryId], references: [id])
+  startDate      DateTime?
+  endDate        DateTime?
+  deadline       DateTime?
+  priority       Int @default(0)
+  registrationUrl String?
+  eventUrl       String?
+  contact        String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  deletedAt      DateTime?
+  @@index([status, startDate, deadline])
+}
+
+model ResearchApplication {
+  id          String @id @default(cuid())
+  name        String
+  slug        String @unique
+  description String @db.Text
+  purpose     String @db.Text
+  category    String
+  version     String?
+  status      String @default("CONCEPT")
+  appUrl      String?
+  apiUrl      String?
+  repositoryUrl String?
+  documentationUrl String?
+  ethicsNotes String? @db.Text
+  privacyNotes String? @db.Text
+  published   Boolean @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+}
+
+model Media {
+  id        String @id @default(cuid())
+  name      String
+  url       String
+  mimeType  String
+  sizeBytes Int
+  altText   String?
+  createdAt DateTime @default(now())
+  deletedAt DateTime?
+}
+
+model ActivityLog {
+  id        String @id @default(cuid())
+  userId    String?
+  user      User? @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  metadata  Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+  @@index([entity, createdAt])
+}
+
+model AuditLog {
+  id        String @id @default(cuid())
+  userId    String?
+  user      User? @relation(fields: [userId], references: [id])
+  action    String
+  changes   Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+}

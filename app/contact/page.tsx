@@ -1,0 +1,2 @@
+import { profile } from "@/lib/site-data";
+export default function ContactPage() { return <main className="public-page"><div className="container content-page"><span className="section-kicker">CONTACT</span><h1>Academic Contact</h1><p><strong>{profile.name}</strong><br />{profile.position}<br />{profile.workplace}<br />{profile.institution}</p><p>Academic email: {profile.email}</p></div></main>; }
