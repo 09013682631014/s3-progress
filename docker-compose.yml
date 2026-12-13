@@ -8,6 +8,10 @@ services:
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
       ADMIN_EMAIL: admin@example.ac.id
       ADMIN_PASSWORD: replace-before-production
+      SUPER_ADMIN_EMAIL: 09013682631014@student.unsri.ac.id
+      SUPER_ADMIN_PASSWORD: replace-super-admin-before-production
+      USER_EMAIL: user@unsri.ac.id
+      USER_PASSWORD: replace-user-before-production
       SESSION_SECRET: replace-before-production
     depends_on:
       - db

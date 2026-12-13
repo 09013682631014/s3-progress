@@ -29,3 +29,15 @@ test("required public and protected routes exist", async () => {
   ];
   for (const route of routes) await readFile(route);
 });
+
+test("three account roles and anti-bot account flow are configured", async () => {
+  const accounts = await readFile("lib/accounts.ts", "utf8");
+  const login = await readFile("app/login/page.tsx", "utf8");
+  const register = await readFile("app/api/auth/register/route.ts", "utf8");
+  assert.match(accounts, /SUPER_ADMIN/);
+  assert.match(accounts, /ADMIN/);
+  assert.match(accounts, /REGISTERED_USER/);
+  assert.match(login, /Create account/);
+  assert.match(register, /captchaChallenges/);
+  assert.match(register, /429/);
+});
